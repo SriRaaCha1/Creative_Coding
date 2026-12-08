@@ -6,7 +6,7 @@ Listen selected;
 String loadError = "";
 
 void setup() {
-  size(1200, 900);
+  size(900, 675);
   smooth();
   textFont(createFont("SansSerif", 14));
 
@@ -33,6 +33,7 @@ void setup() {
 
 void draw() {
   background(18, 23, 33);
+  scale(0.75f);
   fill(244, 239, 226);
   textSize(32);
   text("THE LISTENING COLLECTION", 40, 54);
@@ -133,7 +134,7 @@ class Listen {
   }
 
   boolean contains(float x, float y) {
-    return dist(mouseX, mouseY, x, y) < 25;
+    return dist(mouseX / 0.75f, mouseY / 0.75f, x, y) < 25;
   }
 
   void display(float x, float y, boolean hover) {
