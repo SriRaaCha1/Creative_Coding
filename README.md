@@ -1,8 +1,8 @@
 # Music Listening
 
-I've collected 31 listens from my Airbuds history for Dear Data 100. I've recorded an ID, date, assigned time, song, artists and source order for each listen.
+I've collected 100 listens from my Airbuds history for Dear Data 100. I've recorded an ID, date, assigned time, song, artists and source order for each listen.
 
-I've tested my sketch in Processing and checked that all 31 records appear and that hovering over a disc shows its details. I still need 69 more listens to reach 100.
+
 
 ## Data
 
