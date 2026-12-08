@@ -1,5 +1,3 @@
-// My listening collection (Processing, Java mode)
-// I've explained where my data came from and how I assigned the times in ../README.md.
 ArrayList<Listen> listens = new ArrayList<Listen>();
 ArrayList<String> artistNames = new ArrayList<String>();
 int page = 0;
@@ -11,7 +9,7 @@ void setup() {
   size(1200, 900);
   smooth();
   textFont(createFont("SansSerif", 14));
-  // I skip the headings and read one listen from each remaining row.
+
   String[] lines = loadStrings("listening.csv");
   if (lines == null) {
     loadError = "Missing data/listening.csv. Keep the data folder with the sketch.";
@@ -66,12 +64,13 @@ void draw() {
   textSize(18);
   text("ARTISTS", 850, 160);
   for (int i = 0; i < artistNames.size(); i++) {
-    float y = 188 + i * 23;
+    float y = 188 + (i % 14) * 21;
     fill(artistColour(artistNames.get(i)));
-    ellipse(858, y - 4, 10, 10);
+    float columnX = 850 + (i / 14) * 168;
+    ellipse(columnX + 8, y - 4, 10, 10);
     fill(210, 217, 224);
     textSize(13);
-    text(artistNames.get(i), 876, y);
+    text(artistNames.get(i), columnX + 26, y);
   }
   fill(244, 239, 226);
   textSize(18);
@@ -85,8 +84,7 @@ void draw() {
     text(selected.song, 850, 520, 300, 70);
     fill(171, 183, 197);
     text(selected.artists, 850, 598, 300, 60);
-    text(selected.date + " | " + selected.time, 850, 678);
-    text("Time assigned; see data notes", 850, 704);
+    text(selected.date, 850, 678);
     text("Plays of this track in sample: " + selected.plays, 850, 730);
   }
   fill(171, 183, 197);
@@ -97,7 +95,6 @@ void draw() {
        + "     LEFT / RIGHT: pages     S: save image", 40, 872);
 }
 
-// I count a repeat when both the song title and the full artist list match.
 int countPlays(String title, String artists) {
   int total = 0;
   for (Listen item : listens) {
@@ -121,7 +118,6 @@ void keyPressed() {
   if (key == 's' || key == 'S') saveFrame("listening-####.png");
 }
 
-// I use each Listen object to store one entry and draw its disc.
 class Listen {
   int id;
   String date, time, song, artists, primaryArtist;
