@@ -65,9 +65,9 @@ void draw() {
   textSize(18);
   text("ARTISTS", 850, 160);
   for (int i = 0; i < artistNames.size(); i++) {
-    float y = 188 + (i % 14) * 21;
+    float y = 188 + (i % 15) * 19;
     fill(artistColour(artistNames.get(i)));
-    float columnX = 850 + (i / 14) * 168;
+    float columnX = 850 + (i / 15) * 168;
     ellipse(columnX + 8, y - 4, 10, 10);
     fill(210, 217, 224);
     textSize(13);
@@ -88,12 +88,6 @@ void draw() {
     text(selected.date, 850, 678);
     text("Plays of this track in sample: " + selected.plays, 850, 730);
   }
-  fill(171, 183, 197);
-  textSize(13);
-  text("Chronological date groups; within-date order follows the source screenshots.", 40, 822);
-  text("Selected history only: missing days do not mean no listening.", 40, 845);
-  text("Page " + (page + 1) + " / " + max(1, (listens.size() + 99) / 100)
-       + "     LEFT / RIGHT: pages     S: save image", 40, 872);
 }
 
 int countPlays(String title, String artists) {
